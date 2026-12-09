@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas Greeting Card</title>
+<meta name="claude:search" content="An animated Christmas greeting card with 100 design variations, falling snow and festive illustrations. Type the receiver’s and sender’s names to personalise it. Also a Xmas wishes card or holiday e-card.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Mulish:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--sky:#0b2233;--deep:#06141f;--card:#0f2f3d;--gold:#e9c677;--snow:#f3f7f8;--berry:#d9475a}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:20px;background:radial-gradient(circle at 50% 25%,var(--sky),var(--deep) 75%);color:var(--snow);font-family:Mulish,system-ui,sans-serif}
+canvas#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.card{position:relative;width:min(420px,100%);padding:22px 24px 30px;text-align:center;background:var(--card);border:1px solid var(--gold);border-radius:210px 210px 14px 14px;box-shadow:0 0 0 6px var(--card),0 0 0 7px #e9c67766,0 30px 70px #0009;animation:rise 1.2s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.96)}}
+svg{width:min(240px,70%);height:auto;overflow:visible}
+.bulb{animation:pop .5s ease both,twinkle 2.4s ease-in-out infinite}
+@keyframes pop{from{r:0}}
+@keyframes twinkle{50%{opacity:.35}}
+.star{transform-origin:120px 22px;animation:glow 2.8s ease-in-out infinite}
+@keyframes glow{50%{transform:scale(1.18);filter:drop-shadow(0 0 10px #e9c677)}}
+h1{margin:14px 0 4px;font:600 clamp(2.1rem,10vw,2.9rem)/1.05 "Cormorant Garamond",Georgia,serif;color:var(--gold)}
+.to{margin:6px 0;font:italic 500 1.9rem/1.2 "Cormorant Garamond",Georgia,serif;overflow-wrap:anywhere}
+.msg{margin:10px auto;max-width:32ch;line-height:1.65;font-size:.95rem}
+.from{margin:16px 0 0;color:var(--gold);overflow-wrap:anywhere}
+.panel{position:relative;z-index:3;width:min(420px,100%);display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:.85rem;display:grid;gap:5px}
+input,button{font:inherit;font-size:1rem;width:100%;min-width:0;padding:11px 12px;border-radius:8px;border:1px solid #e9c67777;background:#06141f;color:var(--snow)}
+button{grid-column:1/-1;cursor:pointer;background:var(--berry);border-color:var(--berry);color:#fff;font-weight:700}
+input:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+body.view .panel{display:none}
+button.nav{grid-column:auto;background:var(--deep);border-color:var(--gold)}
+#wire{position:fixed;left:0;top:env(safe-area-inset-top,0px);width:100%;height:70px;pointer-events:none;z-index:3}
+#wire path{fill:none;stroke:#0008;stroke-width:2}
+#wire circle{animation:blink 1.6s ease-in-out infinite;filter:drop-shadow(0 0 6px currentColor)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.card{animation:rise 1.2s ease both,halo 3s ease-in-out 1.2s infinite}
+@keyframes halo{50%{box-shadow:0 0 0 6px var(--card),0 0 0 7px var(--gold),0 0 46px 6px color-mix(in srgb,var(--gold) 55%,transparent),0 30px 70px #0009}}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(1.5px 1.5px at 8% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 22% 40%,#fff,transparent),radial-gradient(2px 2px at 38% 8%,#fff,transparent),radial-gradient(1.5px 1.5px at 55% 30%,#fff,transparent),radial-gradient(2px 2px at 71% 14%,#fff,transparent),radial-gradient(1.5px 1.5px at 86% 36%,#fff,transparent),radial-gradient(1.5px 1.5px at 93% 8%,#fff,transparent),radial-gradient(1.5px 1.5px at 14% 70%,#fff,transparent),radial-gradient(1.5px 1.5px at 64% 62%,#fff,transparent);animation:blink 4s ease-in-out infinite}
+.hills{position:fixed;left:0;right:0;bottom:0;height:24vh;z-index:1;pointer-events:none;background:radial-gradient(ellipse 70% 100% at 22% 100%,color-mix(in srgb,var(--sky) 55%,#cfe3ec) 0 60%,transparent 61%),radial-gradient(ellipse 80% 80% at 80% 100%,color-mix(in srgb,var(--sky) 72%,#cfe3ec) 0 60%,transparent 61%)}
+.card{z-index:3;background:linear-gradient(160deg,color-mix(in srgb,var(--card) 78%,#fff),var(--card) 55%,color-mix(in srgb,var(--card) 80%,#000))}
+.card::before{content:"";position:absolute;inset:11px;border:1px dashed color-mix(in srgb,var(--gold) 55%,transparent);border-radius:inherit;pointer-events:none}
+.card svg{filter:drop-shadow(0 10px 20px color-mix(in srgb,var(--gold) 40%,transparent));animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-7px)}}
+h1{background:linear-gradient(100deg,var(--gold) 25%,#fff 45%,var(--gold) 65%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 4.5s linear infinite}
+@keyframes shimmer{to{background-position:-260% 0}}
+.to::after{content:"";display:block;width:70px;height:2px;margin:10px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.panel{padding:12px;border-radius:14px;background:#06141fcc;backdrop-filter:blur(6px)}
+.spark{position:fixed;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);pointer-events:none;z-index:4;animation:fly .95s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<svg id="wire" aria-hidden="true"></svg>
+<div class="hills" aria-hidden="true"></div>
+<main class="card" id="card">
+  <svg viewBox="0 0 240 250" role="img" aria-label="Christmas tree with lights">
+    <path d="M120 30 L170 100 H148 L195 165 H168 L215 222 H25 L72 165 H45 L92 100 H70 Z" fill="#17594a"/>
+    <rect x="108" y="222" width="24" height="24" fill="#6b4a32"/>
+    <g id="lights"></g>
+    <path class="star" d="M120 4 l5 12 13 1 -10 9 3 13 -11 -7 -11 7 3 -13 -10 -9 13 -1z" fill="#e9c677"/>
+  </svg>
+  <h1>Merry Christmas</h1>
+  <p class="to" id="to" aria-live="polite">Dear Friend</p>
+  <p class="msg">May your home be warm, your heart be light, and the new year bring you good health and success.</p>
+  <p class="from" id="from">With warm wishes</p>
+</main>
+<div class="panel">
+  <button class="nav" id="prev">Previous design</button>
+  <button class="nav" id="next">Next design</button>
+  <label style="grid-column:1/-1">Design number (1 to 100)<input id="num" type="number" min="1" max="100" value="1"></label>
+  <label>Kiske liye (To)<input id="inTo" maxlength="30" placeholder="Naam likhein"></label>
+  <label>Kiski taraf se (From)<input id="inFrom" maxlength="30" placeholder="Aapka naam"></label>
+  <label style="grid-column:1/-1">Apna message<input id="inMsg" maxlength="160" placeholder="Khali chhodne par design ka message dikhega"></label>
+  <button id="show">Sirf card dikhayein</button>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function update(){
+  const t=$('inTo').value.trim(),f=$('inFrom').value.trim();
+  $('to').textContent='Dear '+(t||'Friend');
+  $('from').textContent=f?'With warm wishes, '+f:'With warm wishes';
+  try{localStorage.setItem('xmas',JSON.stringify([$('inTo').value,$('inFrom').value]))}catch(e){}
+}
+try{const s=JSON.parse(localStorage.getItem('xmas'));if(s){$('inTo').value=s[0];$('inFrom').value=s[1]}}catch(e){}
+$('inTo').oninput=$('inFrom').oninput=update;update();
+$('show').onclick=e=>{e.stopPropagation();document.body.classList.add('view')};
+document.addEventListener('click',()=>document.body.classList.remove('view'));
+
+// lights along the tree
+const colors=['#e9c677','#d9475a','#f3f7f8','#6fc3df'];
+[[82,92,158,78],[72,130,168,112],[62,160,176,138],[60,200,185,170],[42,216,200,192]].forEach(([x1,y1,x2,y2],row)=>{
+  for(let i=0;i<=7;i++){
+    const k=i/7,c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx',x1+(x2-x1)*k);
+    c.setAttribute('cy',y1+(y2-y1)*k+Math.sin(k*Math.PI)*10);
+    c.setAttribute('r',3.6);c.setAttribute('fill',colors[(i+row)%4]);
+    c.setAttribute('class','bulb');
+    c.style.animationDelay=`${.6+(4-row)*.2+i*.05}s, ${(i*.37+row*.5)%2.4+1.5}s`;
+    $('lights').appendChild(c);
+  }
+});
+
+// 100 designs: 10 scenes x 10 colour themes
+const themes=[['#0f2f3d','#e9c677','#0b2233','#06141f'],['#4a1220','#f2cf88','#3a0d18','#1c050a'],['#123d2c','#f0d58c','#0d2e21','#04150e'],['#2b1b4d','#f3c4e0','#21143c','#0e081c'],['#14213d','#a9d6ff','#101b33','#060a17'],['#222222','#d9d9d9','#1b1b1b','#050505'],['#064a50','#ffd9a0','#05393e','#021a1d'],['#4d2a14','#ffd27f','#3a1f0e','#1a0d05'],['#4b1740','#ffc2c2','#391130','#1a0716'],['#1f3a5f','#ffffff','#172c49','#081220']];
+const C='fill="var(--gold)"',W='fill="#f3f7f8"',R='fill="#d9475a"',G='fill="#2c8a6e"';
+const scenes=[$('card').querySelector('svg').innerHTML,
+`<circle cx="120" cy="180" r="60" ${W}/><circle cx="120" cy="90" r="40" ${W}/><rect x="92" y="22" width="56" height="34" ${R}/><rect x="76" y="52" width="88" height="8" ${R}/><circle cx="106" cy="84" r="5"/><circle cx="134" cy="84" r="5"/><path d="M120 94l34 8-34 6z" fill="#f08a24"/><rect x="84" y="122" width="72" height="14" rx="7" ${R}/>`,
+`<rect x="45" y="100" width="150" height="135" ${R}/><rect x="35" y="75" width="170" height="35" ${R}/><rect x="105" y="75" width="30" height="160" ${C}/><path class="star" style="transform-origin:120px 60px" d="M120 75C60 70 70 20 120 75C170 20 180 70 120 75" ${C}/>`,
+`<path d="M120 40C60 50 80 150 40 190H200C160 150 180 50 120 40Z" ${C}/><circle cx="120" cy="210" r="18" ${C}/><path d="M120 45L70 15V65ZM120 45L170 15V65Z" ${R}/>`,
+`<path class="star" style="transform-origin:120px 125px" d="M120 20l28 70 76 6-58 48 19 74-65-41-65 41 19-74-58-48 76-6z" ${C}/>`,
+`<rect x="92" y="100" width="56" height="135" ${W}/><rect x="92" y="150" width="56" height="18" ${R}/><path class="star" style="transform-origin:120px 70px" d="M120 30Q165 90 120 98Q75 90 120 30" ${C}/><ellipse cx="120" cy="235" rx="70" ry="10" ${G}/>`,
+`<rect x="102" y="35" width="36" height="30" ${C}/><circle cx="120" cy="145" r="85" ${R}/><path d="M38 125Q120 165 202 125M38 165Q120 205 202 165" fill="none" stroke="var(--gold)" stroke-width="9"/>`,
+`<path d="M90 230V85a40 40 0 0 1 80 0v20" fill="none" stroke="#f3f7f8" stroke-width="28" stroke-linecap="round"/><path d="M90 230V85a40 40 0 0 1 80 0v20" fill="none" stroke="#d9475a" stroke-width="28" stroke-dasharray="18 18"/>`,
+`<g class="star" style="transform-origin:120px 125px" stroke="#f3f7f8" stroke-width="8" stroke-linecap="round" fill="none">${[0,60,120,180,240,300].map(a=>`<path transform="rotate(${a} 120 125)" d="M120 125V25M120 60l-22-20M120 60l22-20"/>`).join('')}</g>`,
+`<path d="M30 120L120 40l90 80z" ${W}/><rect x="50" y="120" width="140" height="110" ${R}/><rect x="102" y="165" width="36" height="65" ${G}/><rect x="62" y="140" width="30" height="30" ${C}/><rect x="148" y="140" width="30" height="30" ${C}/>`];
+const wishes=['May your home be warm, your heart be light, and the new year bring you good health and success.','Wishing you snow-soft mornings and evenings full of laughter.','May this season wrap you in joy and bring you pleasant surprises.','Ring in the festivities with hope, music and good company.','May your brightest wishes come true this Christmas.','Sending you a little light to keep your days warm.','Wishing you a colourful, cheerful and peaceful holiday.','Here’s to sweet moments with the people you love.','May your days be calm and your celebrations sparkle.','From our home to yours, a very happy holiday season.'];
+let n=0,lastN=-1;
+function burst(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const r=$('card').getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.35;
+  for(let i=0;i<28;i++){
+    const s=document.createElement('i'),a=Math.random()*6.283,d=70+Math.random()*130;
+    s.className='spark';s.style.left=cx+'px';s.style.top=cy+'px';
+    s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');
+    document.body.appendChild(s);setTimeout(()=>s.remove(),1000);
+  }
+}
+function design(i){
+  n=((i%100)+100)%100;
+  const t=n%10,s=Math.floor(n/10),root=document.documentElement.style;
+  ['--card','--gold','--sky','--deep'].forEach((v,k)=>root.setProperty(v,themes[t][k]));
+  $('card').querySelector('svg').innerHTML=scenes[s];
+  $('card').querySelector('svg').setAttribute('aria-label','Christmas illustration');
+  $('card').querySelector('.msg').textContent=$('inMsg').value.trim()||wishes[(s+t)%10];
+  $('card').style.borderRadius=['210px 210px 14px 14px','24px','60px 14px','14px 14px 120px 120px'][(s+t)%4];
+  $('num').value=n+1;
+  if(n!==lastN){lastN=n;burst()}
+}
+function go(i){design(i);history.replaceState(null,'','#design-'+(n+1))}
+function fromHash(){const m=location.hash.match(/^#design-(\d+)$/);design(m?m[1]-1:0)}
+$('prev').onclick=()=>go(n-1);$('next').onclick=()=>go(n+1);
+$('num').onchange=()=>go((parseInt($('num').value,10)||1)-1);
+$('inMsg').oninput=()=>design(n);
+addEventListener('hashchange',fromHash);fromHash();
+
+// twinkling string lights across the top
+function wire(){
+  const w=innerWidth,sw=Math.max(110,w/Math.ceil(w/170)),cols=['#ffd36b','#ff5a6e','#7fe0ff','#ffffff','#8dffb0'];
+  let d='',b='';
+  for(let s=0,x0=0;x0<w;s++,x0+=sw){
+    d+=`M${x0} 4Q${x0+sw/2} 52 ${x0+sw} 4`;
+    for(let i=1;i<6;i++){const t=i/6,x=x0+sw*t,y=4+2*t*(1-t)*48;
+      b+=`<circle cx="${x}" cy="${y+7}" r="5" fill="${cols[(s+i)%5]}" style="color:${cols[(s+i)%5]};animation-delay:${((s*3+i)*0.29%1.6).toFixed(2)}s"/>`}
+  }
+  $('wire').innerHTML=`<path d="${d}"/>`+b;
+}
+addEventListener('resize',wire);wire();
+
+// snow
+const cv=$('snow'),x=cv.getContext('2d');let flakes=[];
+function size(){
+  cv.width=innerWidth;cv.height=innerHeight;
+  flakes=Array.from({length:Math.min(130,innerWidth/7)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*2+.6,v:Math.random()*.7+.3,p:Math.random()*6}));
+}
+function draw(){
+  x.clearRect(0,0,cv.width,cv.height);x.fillStyle='#ffffffb0';
+  for(const f of flakes){
+    f.y+=f.v;f.p+=.01;f.x+=Math.sin(f.p)*.3;
+    if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width}
+    x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill();
+  }
+  requestAnimationFrame(draw);
+}
+addEventListener('resize',size);size();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)draw();
+</script>
+</body>
+</html>
